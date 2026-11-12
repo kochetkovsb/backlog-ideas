@@ -6,7 +6,7 @@ const directory = '3-services/results/uno-update';
 await mkdir(directory, { recursive: true });
 const files = ['server.js', 'ai-review.js', 'package.json', 'package-lock.json',
   'integrations/excel.js', 'integrations/excel-worker.js', 'integrations/excel-export.js'];
-const encoded = await Promise.all(files.map(async name => [name, (await readFile(`tool/${name}`)).toString('base64')]));
+const encoded = await Promise.all(files.map(async name => [name, (await readFile(`tool-backlog-ideas/${name}`)).toString('base64')]));
 const archive = gzipSync(Buffer.from(JSON.stringify(encoded))).toString('base64');
 const script = `set -eu
 root=/opt/idea-backlog

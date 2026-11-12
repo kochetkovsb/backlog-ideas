@@ -78,7 +78,7 @@ try:
     manifest = json.loads((REPORT.parent / 'manifest.json').read_text(encoding='utf-8-sig'))
     for item in manifest:
         name = item['file']
-        data = (ROOT / 'tool' / name).read_bytes()
+        data = (ROOT / 'tool-backlog-ideas' / name).read_bytes()
         if hashlib.sha256(data).hexdigest().upper() != item['sha256']:
             raise RuntimeError('Release file changed after preparation: ' + name)
         ssh('mkdir -p ' + stage + '/' + str(pathlib.PurePosixPath(name).parent))

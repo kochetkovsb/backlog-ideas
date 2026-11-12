@@ -3,7 +3,7 @@ process.loadEnvFile('.env');
 const form = new FormData();
 form.set('slug', 'idea-backlog-2786');
 form.set('routing', 'strict');
-for (const name of ['index.html', 'app.js', 'style.css']) form.append('files', new Blob([await readFile(`tool/public/${name}`)]), name);
+for (const name of ['index.html', 'app.js', 'style.css']) form.append('files', new Blob([await readFile(`tool-backlog-ideas/public/${name}`)]), name);
 const response = await fetch('https://console.uno.place/api/v1/deploy', { method: 'POST', headers: { Authorization: `Bearer ${process.env.UNO_API_KEY}` }, body: form });
 const result = await response.json();
 console.log(`HTTP ${response.status}`);

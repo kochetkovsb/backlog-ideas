@@ -15,7 +15,7 @@ for (const name of ['index.html', 'app.js', 'style.css']) {
   const published = await response.text();
   // UNO adds its default favicon link when the page has none.
   const source = name === 'index.html' ? published.replace('<link rel="icon" href="/favicon.ico">', '') : published;
-  assert.equal(source, (await readFile(`tool/public/${name}`, 'utf8')).replace(/^\uFEFF/, ''));
+  assert.equal(source, (await readFile(`tool-backlog-ideas/public/${name}`, 'utf8')).replace(/^\uFEFF/, ''));
 }
 const excel = await fetch(`${base}/api/export/excel`);
 assert.equal(excel.status, 200);

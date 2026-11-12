@@ -48,7 +48,7 @@ for (const name of ['index.html', 'app.js', 'style.css']) {
   assert.equal(response.status, 200);
   let published = await response.text();
   if (name === 'index.html') published = published.replace('<link rel="icon" href="/favicon.ico">', '');
-  assert.equal(published, (await readFile(`tool/public/${name}`, 'utf8')).replace(/^\uFEFF/, ''));
+  assert.equal(published, (await readFile(`tool-backlog-ideas/public/${name}`, 'utf8')).replace(/^\uFEFF/, ''));
 }
 for (const name of ['.env', 'data/db.json', 'server.js', 'package.json']) {
   assert.equal((await fetch(`${base}/${name}`)).status, 404);

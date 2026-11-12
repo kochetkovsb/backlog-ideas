@@ -2,10 +2,10 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 const output = path.resolve('2-web-app/results/uno-deploy');
 const files = [
-  ['tool/server.js', '/opt/idea-backlog/server.js'],
-  ['tool/ai-review.js', '/opt/idea-backlog/ai-review.js'],
-  ['tool/package.json', '/opt/idea-backlog/package.json'],
-  ['tool/package-lock.json', '/opt/idea-backlog/package-lock.json'],
+  ['tool-backlog-ideas/server.js', '/opt/idea-backlog/server.js'],
+  ['tool-backlog-ideas/ai-review.js', '/opt/idea-backlog/ai-review.js'],
+  ['tool-backlog-ideas/package.json', '/opt/idea-backlog/package.json'],
+  ['tool-backlog-ideas/package-lock.json', '/opt/idea-backlog/package-lock.json'],
   [`${output}/db-initial-copy.json`, '/opt/idea-backlog/data/db.json'],
   [`${output}/idea-backlog.service`, '/etc/systemd/system/idea-backlog.service'],
 ];
