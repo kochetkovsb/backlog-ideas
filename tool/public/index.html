@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бэклог идей</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><span class="eyebrow">ЛИЧНЫЙ ИНСТРУМЕНТ</span><h1>Бэклог идей<span>.</span></h1><p>Соберите идеи. Оцените пользу. Выберите, с чего начать.</p></header>
+    <div class="workspace">
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <h2 id="form-title">Новая идея</h2>
+        <form id="idea-form" novalidate>
+          <label for="title">Название <span class="required">*</span></label>
+          <input id="title" name="title" placeholder="Что хочется улучшить?" required aria-describedby="title-error">
+          <small class="error" id="title-error"></small>
+          <label for="description">Краткое описание <span class="optional">необязательно</span></label>
+          <textarea id="description" name="description" rows="3" placeholder="В чём суть идеи?" aria-describedby="description-error"></textarea>
+          <small class="error" id="description-error"></small>
+          <div class="numbers">
+            <div><label for="benefit">Польза *</label><input type="number" id="benefit" name="benefit" min="1" max="5" step="any" placeholder="1–5" required aria-describedby="benefit-error"><small class="error" id="benefit-error"></small></div>
+            <div><label for="confidence">Уверенность, % *</label><input type="number" id="confidence" name="confidence" min="0" max="100" step="any" placeholder="0–100" required aria-describedby="confidence-error"><small class="error" id="confidence-error"></small></div>
+          </div>
+          <label for="effort">Трудозатраты, дни *</label><input type="number" id="effort" name="effort" min="0" step="any" placeholder="Например, 2 или 0,5" required aria-describedby="effort-error"><small class="error" id="effort-error"></small>
+          <p class="formula">Приоритет = польза × (уверенность / 100) / дни<br>При добавлении новой идеи её название и описание отправляются в Cloud.ru для оценки реализуемости. Запрос оплачивается по тарифу сервиса. Это не меняет приоритет.</p>
+          <button class="primary" type="submit" id="save">Добавить идею</button>
+          <button type="button" id="cancel" hidden>Отменить редактирование</button>
+        </form>
+      </section>
+      <section class="backlog" aria-labelledby="list-title">
+        <div class="list-heading"><h2 id="list-title">Ваши идеи <span id="count">0</span></h2><span>По убыванию приоритета ↓</span></div>
+        <button type="button" id="import-file">Загрузить из файла</button>
+        <button type="button" id="export-file">Выгрузить в Excel</button>
+        <input type="file" id="excel-file" accept=".xlsx" hidden>
+        <p class="storage-note">Выберите Excel (.xlsx, до 1 МБ). Новые идеи добавятся, совпавшие по названию обновятся. Остальные сохранятся. После загрузки спросим, отправлять ли новые и изменённые по тексту идеи в Cloud.ru. Без согласия анализ не запускается.</p>
+        <p id="status" role="status" aria-live="polite"></p>
+        <button id="retry" hidden>Загрузить снова</button>
+        <div id="ideas" aria-busy="true"></div>
+        <p class="storage-note">Идеи сохраняются на сервере приложения. Откройте эту ссылку в любом браузере — список будет общим.</p>
+        <details class="assessment-scale"><summary>Как читать оценку реализуемости</summary><p>1–2 — практически невозможно или есть фундаментальные противоречия.<br>3–4 — серьёзные препятствия, нужны существенные изменения.<br>5–6 — возможно при выполнении ряда условий.<br>7–8 — реалистично, основные риски понятны.<br>9–10 — осуществимо известными способами при указанных условиях.</p><p>Новая идея из формы анализируется автоматически. При редактировании текста старое мнение сбрасывается; новый анализ можно запросить кнопкой. Импорт требует отдельного согласия на анализ. После перезапуска незавершённый анализ запускается вручную. Это предварительное мнение по описанию, а не гарантия.</p></details>
+      </section>
+    </div>
+  </main>
+  <dialog id="import-analysis-dialog" aria-labelledby="import-analysis-title">
+    <form method="dialog">
+      <h2 id="import-analysis-title">Запустить анализ загруженных идей?</h2>
+      <p>Идей: <span id="import-analysis-count"></span>. Следующие названия и описания будут отправлены в Cloud.ru, модель DeepSeek-V4-Pro. Запросы оплачиваются по тарифу сервиса. Файл уже загружен; отказ сохранит идеи без анализа.</p>
+      <pre id="import-analysis-list" style="white-space:pre-wrap;overflow:auto;max-height:45vh;overflow-wrap:anywhere"></pre>
+      <button value="no" autofocus>Нет, без анализа</button>
+      <button value="yes">Да, отправить на анализ</button>
+    </form>
+  </dialog>
+</body>
+</html>
