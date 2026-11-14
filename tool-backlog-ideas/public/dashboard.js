@@ -16,12 +16,26 @@ function detail(label, text) {
 }
 function render(rows) {
   const fragment = document.createDocumentFragment();
-  const stats = element('div', undefined, 'dashboard-stats');
-  for (const [label, count] of [['Всего идей', rows.length], ['Хорошие', rows.filter(r => r.category === 'good').length], ['Плохие', rows.filter(r => r.category === 'bad').length], ['Без оценки', rows.filter(r => r.category === 'unknown').length]]) {
-    const stat = element('article', undefined, 'dashboard-stat');
-    stat.append(element('span', label), element('strong', format(count))); stats.append(stat);
+  const aggregates = [
+    ['Всего идей', rows.length, 'total'],
+    ['Хорошие идеи', rows.filter(r => r.category === 'good').length, 'good'],
+    ['Плохие идеи', rows.filter(r => r.category === 'bad').length, 'bad'],
+    ['Без оценки', rows.filter(r => r.category === 'unknown').length, 'unknown'],
+  ];
+  const chart = element('section', undefined, 'panel rating-chart');
+  chart.append(element('h2', 'Количество идей'));
+  const list = element('ul', undefined, 'rating-list');
+  for (const [label, count, category] of aggregates) {
+    const item = element('li', undefined, 'rating-row ' + category);
+    const track = element('div', undefined, 'rating-track');
+    track.setAttribute('aria-hidden', 'true');
+    const fill = element('span', undefined, 'rating-fill');
+    fill.style.width = (rows.length ? count / rows.length * 100 : 0) + '%';
+    track.append(fill);
+    item.append(element('span', label, 'rating-name'), track, element('strong', format(count), 'rating-value'));
+    list.append(item);
   }
-  fragment.append(stats);
+  chart.append(list); fragment.append(chart);
   if (!rows.length) fragment.append(element('p', 'Идей пока нет. Добавьте их на главной странице.'));
   for (const row of rows) {
     const idea = row.idea || {};
